@@ -1,0 +1,13 @@
+<h4 [innerHTML]="msg" *ngIf="msg; else noMsg"></h4>
+<ng-template #noMsg>
+    Are You Sure, You Want To Remove this Student?
+</ng-template>
+
+<div class="d-flex justify-content-between">
+    <button
+    (click)="onClose(true)"
+    mat-raised-button color="warn">Yes, Delete it</button>
+    <button
+    (click)="onClose(false)"
+    mat-raised-button color="primary">No</button>
+</div>

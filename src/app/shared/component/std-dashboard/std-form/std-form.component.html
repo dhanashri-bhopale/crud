@@ -1,0 +1,105 @@
+<div class="card">
+  <div class="card-body">
+    <strong class="text-danger">
+      {{ isInEditMode ? "Update Student" : "Add Student" }} :-
+    </strong>
+
+    <form #stdForm="ngForm" (ngSubmit)="onAddStd()">
+      <div class="form-group">
+        <label for="fname">First Name*</label>
+        <input
+          ngModel
+          required
+          name="fname"
+          #fname="ngModel"
+          type="text"
+          class="form-control"
+        />
+
+        <strong
+          class="text-danger"
+          *ngIf="fname.touched && fname.hasError('required')"
+        >
+          First Name is an Required Field!!!
+        </strong>
+      </div>
+
+      <div class="form-group">
+        <label for="lname">Last Name*</label>
+        <input
+          ngModel
+          required
+          name="lname"
+          #lname="ngModel"
+          type="text"
+          class="form-control"
+        />
+
+        <strong
+          class="text-danger"
+          *ngIf="lname.touched && lname.hasError('required')"
+        >
+          First Name is an Required Field!!!
+        </strong>
+      </div>
+
+      <div class="form-group">
+        <label for="age">Age*</label>
+        <input
+          ngModel
+          required
+          name="age"
+          #age="ngModel"
+          type="text"
+          class="form-control"
+        />
+
+        <strong
+          class="text-danger"
+          *ngIf="age.touched && age.hasError('required')"
+        >
+          First Name is an Required Field!!!
+        </strong>
+      </div>
+
+      <div class="form-group">
+        <label for="major">Major*</label>
+        <input
+          ngModel
+          required
+          name="major"
+          #major="ngModel"
+          type="text"
+          class="form-control"
+        />
+
+        <strong
+          class="text-danger"
+          *ngIf="major.touched && major.hasError('required')"
+        >
+          First Name is an Required Field!!!
+        </strong>
+      </div>
+
+      <button
+        *ngIf="!isInEditMode"
+        [disabled]="stdForm.invalid"
+        class="btn-block"
+        mat-raised-button
+        color="primary"
+      >
+        Add Student
+      </button>
+      <button
+        *ngIf="isInEditMode"
+        type="button"
+        (click)="onUpdate()"
+        class="btn-block"
+        mat-raised-button
+        color="accent"
+      >
+        Update Student
+      </button>
+    </form>
+  </div>
+</div>

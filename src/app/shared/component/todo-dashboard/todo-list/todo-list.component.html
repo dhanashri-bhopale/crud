@@ -1,0 +1,31 @@
+<ng-container *ngIf="todoArr.length > 1; else noTodo">
+  <div class="card">
+    <div class="card-body">
+      <ul class="list-group">
+        <li
+          class="list-group-item d-flex justify-content-between align-items-center"
+          *ngFor="let todo of todoArr; trackBt: trackById"
+        >
+          <strong>{{ todo.todoItem }} </strong>
+
+          <div>
+            <button
+            (click)="onEdit(todo)"
+            class="mr-2" mat-raised-button color="primary">Edit</button>
+            <button
+              (click)="onRemove(todo.todoId)"
+              mat-raised-button
+              color="warn"
+            >
+              Delete
+            </button>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</ng-container>
+
+<ng-template #noTodo>
+    <p class="alert alert-danger">No Todos!!!</p>
+</ng-template>

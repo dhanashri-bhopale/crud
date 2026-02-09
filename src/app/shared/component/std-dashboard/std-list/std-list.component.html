@@ -1,0 +1,42 @@
+<ng-container *ngIf="stdArr.length > 1; else noStd">
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Sr No.</th>
+                            <th>FullName</th>
+                            <th>Age</th>
+                            <th>Major</th>
+                            <th>Edit</th>
+                            <th>Remove</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let std of stdArr, let i = index; trackBy: trackById">
+                            <td>{{i+1}} </td>
+                            <td>{{std.fname}} {{std.lname}}</td>
+                            <td>{{std.age}} </td>
+                            <td>{{std.major}} </td>
+                            <td class="text-center">
+                                <button
+                                (click)="onEdit(std)"
+                                mat-raised-button color="primary">Edit</button>
+                            </td>
+                            <td class="text-center">
+                                <button
+                                (click)="onRemove(std.id)"
+                                mat-raised-button color="warn">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</ng-container>
+
+<ng-template #noStd>
+    <strong class="text-danger">No Students Here!!!</strong>
+</ng-template>
